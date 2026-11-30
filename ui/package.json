@@ -2,6 +2,7 @@
   "name": "@dataimago/rpkg-ui",
   "private": true,
   "version": "0.1.0",
+  "packageManager": "pnpm@11.0.8",
   "description": "dataimago-rpkg UI assets — consumes the @dataimago design packages and distributes compiled assets to inst/, docs/, and ui/www/.",
   "scripts": {
     "build": "node build.js",
