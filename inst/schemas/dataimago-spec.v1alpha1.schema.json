@@ -453,9 +453,16 @@
                             "chicago",
                             "mla",
                             "harvard",
-                            "custom"
+                            "custom",
+                            "ama",
+                            "vancouver",
+                            "asa"
                           ],
                           "default": "apa-7"
+                        },
+                        "citationStyleName": {
+                          "type": "string",
+                          "default": ""
                         }
                       },
                       "additionalProperties": false
