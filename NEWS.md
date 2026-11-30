@@ -1,5 +1,14 @@
 # dataimago 0.0-5.0
 
+## Citation styles in the ProjectSpec schema (2026-11-30)
+
+* `inst/schemas/dataimago-spec.v1alpha1.schema.json` is regenerated from
+  `@dataimago/spec` 0.1.0-alpha.26 (dataimago-ai#384). A dissertation's
+  `bibliography.citationStyle` also accepts `ama`, `vancouver` and `asa`, and
+  `bibliography.citationStyleName` (a string, default `""`) names "another
+  style". R does not read either field. The ProjectSpec Bridge pin moves to
+  alpha.26. The apiVersion stays `dataimago.ai/v1alpha1`.
+
 ## `source.quartoHome` replaces `quartoRoot` (2026-11-25)
 
 * `ai(spec_path)` reads the manuscript's home from the new required spec field
