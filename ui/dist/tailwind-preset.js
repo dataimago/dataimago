@@ -16,185 +16,253 @@
 // `shadow-subtle`, `duration-quick` Tailwind classes throughout instead of
 // reaching for inline `var(--*)` references. theme.extend merges with Tailwind
 // defaults at colliding keys (e.g. `rounded-md` becomes the dataimago value).
+//
+// 2026-11-13: boxShadow gains lift, sheet, float and print (shadow-lift ...), and the motion
+// tokens arrive as duration-motion-* and ease-motion-* (for example duration-motion-enter,
+// ease-motion-standard). The motion- prefix keeps Tailwind's default ease-in, ease-out and
+// duration-* classes unchanged.
 
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-              "ink": {
-                      "50": "#f5f5f4",
-                      "100": "#e7e5e4",
-                      "200": "#d6d3d1",
-                      "300": "#a8a29e",
-                      "400": "#78716c",
-                      "500": "#57534e",
-                      "600": "#44403c",
-                      "700": "#292524",
-                      "800": "#1c1917",
-                      "900": "#0c0a09"
-              },
-              "stone": {
-                      "50": "#f7f7f6",
-                      "100": "#ededeb",
-                      "200": "#dcdcda",
-                      "300": "#c1c1bf",
-                      "400": "#a0a0a0",
-                      "500": "#7c7c7c",
-                      "600": "#5e5e5c",
-                      "700": "#424240",
-                      "800": "#292927",
-                      "900": "#14140f"
-              },
-              "forest": {
-                      "50": "#f0f1ed",
-                      "100": "#dde0d4",
-                      "200": "#bdc4ad",
-                      "300": "#98a384",
-                      "400": "#7e8a6b",
-                      "500": "#5e6749",
-                      "600": "#4d5640",
-                      "700": "#434739",
-                      "800": "#363a2e",
-                      "900": "#1f2218"
-              },
-              "paper": {
-                      "50": "#fefdfb",
-                      "100": "#fdf9f2",
-                      "200": "#faf2e3",
-                      "300": "#f5e8cf",
-                      "400": "#edd9b3",
-                      "500": "#e0c088"
-              },
-              "copper": {
-                      "50": "#fdf4ee",
-                      "100": "#fbe5d1",
-                      "200": "#f6c79c",
-                      "300": "#f0a467",
-                      "400": "#ea8441",
-                      "500": "#d46820",
-                      "600": "#b55017",
-                      "700": "#913d15",
-                      "800": "#753318",
-                      "900": "#612b16"
-              },
-              "accent": {
-                      "50": "#f0f8fc",
-                      "300": "#3498DB",
-                      "400": "#2980B9",
-                      "500": "#1f618d",
-                      "600": "#154d6f",
-                      "700": "#0f3a52"
-              },
-              "presentation-blue": {
-                      "50": "#f0f8fc",
-                      "500": "#3498DB",
-                      "600": "#2980B9",
-                      "700": "#1f618d"
-              },
-              "cream": {
-                      "50": "#fefdfb",
-                      "100": "#fdf9f2",
-                      "200": "#faf2e3",
-                      "300": "#f5e8cf",
-                      "400": "#edd9b3",
-                      "500": "#e0c088"
-              },
-              "functional": {
-                      "success": "#27AE60",
-                      "warning": "#F39C12",
-                      "error": "#E74C3C",
-                      "info": "#3498DB"
-              }
+        "ink": {
+          "50": "#f5f5f4",
+          "100": "#e7e5e4",
+          "200": "#d6d3d1",
+          "300": "#a8a29e",
+          "400": "#78716c",
+          "500": "#57534e",
+          "600": "#44403c",
+          "700": "#292524",
+          "800": "#1c1917",
+          "900": "#0c0a09"
+        },
+        "stone": {
+          "50": "#f7f7f6",
+          "100": "#ededeb",
+          "200": "#dcdcda",
+          "300": "#c1c1bf",
+          "400": "#a0a0a0",
+          "500": "#7c7c7c",
+          "600": "#5e5e5c",
+          "700": "#424240",
+          "800": "#292927",
+          "900": "#14140f"
+        },
+        "forest": {
+          "50": "#f0f1ed",
+          "100": "#dde0d4",
+          "200": "#bdc4ad",
+          "300": "#98a384",
+          "400": "#7e8a6b",
+          "500": "#5e6749",
+          "600": "#4d5640",
+          "700": "#434739",
+          "800": "#363a2e",
+          "900": "#1f2218"
+        },
+        "paper": {
+          "50": "#fefdfb",
+          "100": "#fdf9f2",
+          "200": "#faf2e3",
+          "300": "#f5e8cf",
+          "400": "#edd9b3",
+          "500": "#e0c088"
+        },
+        "copper": {
+          "50": "#fdf4ee",
+          "100": "#fbe5d1",
+          "200": "#f6c79c",
+          "300": "#f0a467",
+          "400": "#ea8441",
+          "500": "#d46820",
+          "600": "#b55017",
+          "700": "#913d15",
+          "800": "#753318",
+          "900": "#612b16"
+        },
+        "accent": {
+          "50": "#f0f8fc",
+          "300": "#3498DB",
+          "400": "#2980B9",
+          "500": "#1f618d",
+          "600": "#154d6f",
+          "700": "#0f3a52"
+        },
+        "presentation-blue": {
+          "50": "#f0f8fc",
+          "500": "#3498DB",
+          "600": "#2980B9",
+          "700": "#1f618d"
+        },
+        "cream": {
+          "50": "#fefdfb",
+          "100": "#fdf9f2",
+          "200": "#faf2e3",
+          "300": "#f5e8cf",
+          "400": "#edd9b3",
+          "500": "#e0c088"
+        },
+        "functional": {
+          "success": "#009E73",
+          "warning": "#E69F00",
+          "error": "#ef5350",
+          "info": "#3498DB"
+        },
+        "state": {
+          "success": "var(--color-state-success)",
+          "strong-success": "var(--color-surface-state-strong-success)",
+          "strong-success-hover": "var(--color-surface-state-strong-hover-success)",
+          "strong-success-pressed": "var(--color-surface-state-strong-pressed-success)",
+          "on-strong-success": "var(--color-content-on-state-strong-success)",
+          "edge-strong-success": "var(--color-border-state-strong-success)",
+          "pale-success": "var(--color-surface-state-pale-success)",
+          "warning": "var(--color-state-warning)",
+          "strong-warning": "var(--color-surface-state-strong-warning)",
+          "strong-warning-hover": "var(--color-surface-state-strong-hover-warning)",
+          "strong-warning-pressed": "var(--color-surface-state-strong-pressed-warning)",
+          "on-strong-warning": "var(--color-content-on-state-strong-warning)",
+          "edge-strong-warning": "var(--color-border-state-strong-warning)",
+          "pale-warning": "var(--color-surface-state-pale-warning)",
+          "error": "var(--color-state-error)",
+          "strong-error": "var(--color-surface-state-strong-error)",
+          "strong-error-hover": "var(--color-surface-state-strong-hover-error)",
+          "strong-error-pressed": "var(--color-surface-state-strong-pressed-error)",
+          "on-strong-error": "var(--color-content-on-state-strong-error)",
+          "edge-strong-error": "var(--color-border-state-strong-error)",
+          "pale-error": "var(--color-surface-state-pale-error)",
+          "info": "var(--color-state-info)",
+          "strong-info": "var(--color-surface-state-strong-info)",
+          "strong-info-hover": "var(--color-surface-state-strong-hover-info)",
+          "strong-info-pressed": "var(--color-surface-state-strong-pressed-info)",
+          "on-strong-info": "var(--color-content-on-state-strong-info)",
+          "edge-strong-info": "var(--color-border-state-strong-info)",
+          "pale-info": "var(--color-surface-state-pale-info)",
+          "on-pale": "var(--color-content-primary)"
+        }
       },
       fontFamily: {
-              "sans": [
-                      "Noto Sans",
-                      "Fira Sans",
-                      "system-ui",
-                      "sans-serif"
-              ],
-              "mono": [
-                      "JetBrains Mono",
-                      "SF Mono",
-                      "Monaco",
-                      "Inconsolata",
-                      "monospace"
-              ],
-              "display": [
-                      "Josefin Sans",
-                      "system-ui",
-                      "sans-serif"
-              ],
-              "display-editorial": [
-                      "Josefin Sans",
-                      "system-ui",
-                      "sans-serif"
-              ],
-              "display-documentation": [
-                      "Noto Sans",
-                      "system-ui",
-                      "sans-serif"
-              ],
-              "brand": [
-                      "Futura",
-                      "system-ui",
-                      "sans-serif"
-              ],
-              "math": [
-                      "Noto Sans Math",
-                      "Noto Sans",
-                      "system-ui",
-                      "sans-serif"
-              ]
+        "sans": [
+          "Noto Sans",
+          "Noto Sans Fallback",
+          "Noto Sans Fallback Android",
+          "Noto Sans Math",
+          "system-ui",
+          "sans-serif"
+        ],
+        "mono": [
+          "Noto Sans Mono",
+          "Noto Sans Mono Fallback",
+          "SF Mono",
+          "Monaco",
+          "Inconsolata",
+          "monospace"
+        ],
+        "display": [
+          "Josefin Sans",
+          "Josefin Sans Fallback Futura",
+          "Josefin Sans Fallback",
+          "Josefin Sans Fallback Android",
+          "Noto Sans",
+          "Noto Sans Fallback",
+          "Noto Sans Fallback Android",
+          "Noto Sans Math",
+          "system-ui",
+          "sans-serif"
+        ],
+        "display-editorial": [
+          "Josefin Sans",
+          "Josefin Sans Fallback Futura",
+          "Josefin Sans Fallback",
+          "Josefin Sans Fallback Android",
+          "Noto Sans",
+          "Noto Sans Fallback",
+          "Noto Sans Fallback Android",
+          "Noto Sans Math",
+          "system-ui",
+          "sans-serif"
+        ],
+        "display-documentation": [
+          "Noto Sans",
+          "Noto Sans Fallback",
+          "Noto Sans Fallback Android",
+          "Noto Sans Math",
+          "system-ui",
+          "sans-serif"
+        ],
+        "brand": [
+          "Futura",
+          "system-ui",
+          "sans-serif"
+        ],
+        "math": [
+          "Noto Sans Math",
+          "math"
+        ]
       },
       fontSize: {
-              "micro": "0.75rem",
-              "small": "0.875rem",
-              "base": "1rem",
-              "readable": "1.125rem",
-              "emphasis": "1.25rem",
-              "heading-small": "1.5rem",
-              "heading-medium": "1.875rem",
-              "heading-large": "2.25rem",
-              "heading-xl": "3rem"
+        "micro": "0.75rem",
+        "small": "0.875rem",
+        "base": "1rem",
+        "readable": "1.125rem",
+        "emphasis": "1.25rem",
+        "heading-small": "1.5rem",
+        "heading-medium": "1.875rem",
+        "heading-large": "2.25rem",
+        "heading-xl": "3rem"
       },
       spacing: {
-              "xs": "0.25rem",
-              "sm": "0.5rem",
-              "md": "1rem",
-              "lg": "1.5rem",
-              "xl": "2rem",
-              "2xl": "3rem",
-              "3xl": "4rem"
+        "xs": "0.25rem",
+        "sm": "0.5rem",
+        "md": "1rem",
+        "lg": "1.5rem",
+        "xl": "2rem",
+        "2xl": "3rem",
+        "3xl": "4rem"
       },
       borderRadius: {
-              "sm": "0.25rem",
-              "md": "0.5rem",
-              "lg": "0.75rem",
-              "xl": "1rem",
-              "full": "9999px"
+        "sm": "0.25rem",
+        "md": "0.5rem",
+        "lg": "0.75rem",
+        "xl": "1rem",
+        "full": "9999px"
       },
       boxShadow: {
-              "sm": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-              "md": "0 4px 6px -1px rgb(0 0 0 / 0.1)",
-              "lg": "0 10px 15px -3px rgb(0 0 0 / 0.1)",
-              "xl": "0 20px 25px -5px rgb(0 0 0 / 0.1)",
-              "subtle": "var(--shadow-subtle, 0 1px 2px 0 rgb(20 20 16 / 0.05))",
-              "moderate": "var(--shadow-moderate, 0 4px 6px -1px rgb(20 20 16 / 0.1))",
-              "prominent": "var(--shadow-prominent, 0 10px 15px -3px rgb(20 20 16 / 0.1))"
+        "sm": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "md": "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+        "lg": "0 10px 15px -3px rgb(0 0 0 / 0.1)",
+        "xl": "0 20px 25px -5px rgb(0 0 0 / 0.1)",
+        "subtle": "var(--shadow-subtle, 0 1px 2px 0 rgb(20 20 16 / 0.05))",
+        "moderate": "var(--shadow-moderate, 0 4px 6px -1px rgb(20 20 16 / 0.1))",
+        "prominent": "var(--shadow-prominent, 0 10px 15px -3px rgb(20 20 16 / 0.1))",
+        "lift": "var(--shadow-lift, 0 -8px 24px rgb(20 20 16 / 0.07))",
+        "sheet": "var(--shadow-sheet, 0 -8px 24px rgb(0 0 0 / 0.18))",
+        "float": "var(--shadow-float, 0 1px 2px rgb(20 20 16 / 0.06), 0 4px 14px rgb(20 20 16 / 0.08))",
+        "print": "var(--shadow-print, 0 1px 3px rgb(0 0 0 / 0.25))"
       },
       transitionDuration: {
-              "quick": "0.15s",
-              "standard": "0.25s",
-              "smooth": "0.35s",
-              "logo": "0.3s"
+        "quick": "0.15s",
+        "standard": "0.25s",
+        "smooth": "0.35s",
+        "logo": "0.3s",
+        "motion-enter": "var(--motion-enter, 200ms)",
+        "motion-exit": "var(--motion-exit, 120ms)",
+        "motion-120": "var(--motion-duration-120, 120ms)",
+        "motion-160": "var(--motion-duration-160, 160ms)",
+        "motion-200": "var(--motion-duration-200, 200ms)",
+        "motion-250": "var(--motion-duration-250, 250ms)",
+        "motion-300": "var(--motion-duration-300, 300ms)"
       },
       transitionTimingFunction: {
-              "quick": "ease",
-              "standard": "ease-in-out",
-              "smooth": "ease"
+        "quick": "ease",
+        "standard": "ease-in-out",
+        "smooth": "ease",
+        "motion-out": "var(--motion-ease-out, cubic-bezier(0.25, 0.46, 0.45, 0.94))",
+        "motion-in": "var(--motion-ease-in, cubic-bezier(0.55, 0.085, 0.68, 0.53))",
+        "motion-standard": "var(--motion-ease-standard, cubic-bezier(0.4, 0, 0.2, 1))"
       }
     }
   }
