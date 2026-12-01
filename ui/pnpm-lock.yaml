@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@dataimago/brand':
+        specifier: 0.1.0-alpha.10
+        version: 0.1.0-alpha.10
       '@dataimago/css':
         specifier: 0.1.0-alpha.58
         version: 0.1.0-alpha.58
@@ -16,12 +19,12 @@ importers:
         version: 0.1.0-alpha.58
       '@dataimago/ui':
         specifier: 0.1.0-alpha.58
-        version: 0.1.0-alpha.58(@dataimago/brand@0.1.0-alpha.7)(@dataimago/css@0.1.0-alpha.58)(@dataimago/tokens@0.1.0-alpha.58)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        version: 0.1.0-alpha.58(@dataimago/brand@0.1.0-alpha.10)(@dataimago/css@0.1.0-alpha.58)(@dataimago/tokens@0.1.0-alpha.58)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
 
 packages:
 
-  '@dataimago/brand@0.1.0-alpha.7':
-    resolution: {integrity: sha512-QgBEYyw9NciGQbCP2MkrZmSHz7eFDQO+paHJozi8giN3j2NWULVC2v9OORl2fmYdJibMisBXDDtf2XVaNs/jzA==}
+  '@dataimago/brand@0.1.0-alpha.10':
+    resolution: {integrity: sha512-ZOZDllOgg+CZneI4yQPXtlJ2q9kWfMo2bE0tptz178jxqj2a24ABAQDvEptQvEpTJrJFmP+xYVJRWdBEDpy//g==}
 
   '@dataimago/css@0.1.0-alpha.58':
     resolution: {integrity: sha512-r9OjSEnMJXaL/y3pikYw3MXecmgfpPP6wm+eB/7qQpi5ZInwjyriX0J8O1LZAoTsqJBp4svyQ9Rrb/+gy1CRKg==}
@@ -58,7 +61,7 @@ packages:
 
 snapshots:
 
-  '@dataimago/brand@0.1.0-alpha.7': {}
+  '@dataimago/brand@0.1.0-alpha.10': {}
 
   '@dataimago/css@0.1.0-alpha.58':
     dependencies:
@@ -66,9 +69,9 @@ snapshots:
 
   '@dataimago/tokens@0.1.0-alpha.58': {}
 
-  '@dataimago/ui@0.1.0-alpha.58(@dataimago/brand@0.1.0-alpha.7)(@dataimago/css@0.1.0-alpha.58)(@dataimago/tokens@0.1.0-alpha.58)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@dataimago/ui@0.1.0-alpha.58(@dataimago/brand@0.1.0-alpha.10)(@dataimago/css@0.1.0-alpha.58)(@dataimago/tokens@0.1.0-alpha.58)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
-      '@dataimago/brand': 0.1.0-alpha.7
+      '@dataimago/brand': 0.1.0-alpha.10
       '@dataimago/css': 0.1.0-alpha.58
       '@dataimago/tokens': 0.1.0-alpha.58
       react: 19.2.5
