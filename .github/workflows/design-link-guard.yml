@@ -31,3 +31,22 @@ jobs:
 
       - name: Check ui/package.json for forbidden overrides
         run: node tools/check-no-link-overrides.mjs
+
+  built-assets:
+    name: "Committed design assets match ui/package.json"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      # ui/dist/manifest.json records the @dataimago versions ui/build.js copied; a pin bumped
+      # without a rebuild fails here (dataimago-design wi-20261201-design-update-stale-built-assets).
+      - name: Self-test the check
+        run: node tools/check-built-assets.mjs --self-test
+
+      - name: Check the built assets' sources against the pins
+        run: node tools/check-built-assets.mjs
