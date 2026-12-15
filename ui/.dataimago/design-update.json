@@ -1,0 +1,18 @@
+{
+  "targets": [
+    {
+      "name": "site",
+      "pages": [
+        { "name": "r-package", "path": "/r_package.html" },
+        { "name": "design-system", "path": "/design_system.html" },
+        { "name": "ethics", "path": "/ethics.html" }
+      ],
+      "build": {
+        "command": "cd www && quarto render --output-dir ../_ddiff-site && cd .. && mkdir -p _ddiff-site/assets && cp -R www/assets/. _ddiff-site/assets/",
+        "static": "_ddiff-site"
+      },
+      "dark": "quarto-toggle",
+      "elements": ["body", ".navbar", ".navbar-brand", ".navbar .nav-link", "#quarto-sidebar", "#title-block-header .title", "#title-block-header .subtitle", "main h1", "main h2", "main p", "main p a", "div.sourceCode", ".callout", "#TOC", "footer.footer"]
+    }
+  ]
+}

@@ -22,6 +22,9 @@
 # Exclude quarto generated files
 ^ui/www/_site$
 ^ui/www/\.quarto$
+# The design-update visual comparison: its config, and the site it renders in CI
+^ui/\.dataimago$
+^ui/_ddiff-site$
 
 # Exclude old quarto_website directory if it exists
 ^quarto_website$
