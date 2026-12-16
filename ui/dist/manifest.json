@@ -1,10 +1,10 @@
 {
   "name": "@dataimago/design-system",
-  "builtAt": "2026-12-01T19:55:46.765Z",
+  "builtAt": "2026-12-16T02:26:17.794Z",
   "builtBy": "ui/build.js (package-channel)",
   "sources": {
     "@dataimago/tokens": "0.1.0-alpha.58",
-    "@dataimago/css": "0.1.0-alpha.58",
+    "@dataimago/css": "0.1.0-alpha.59",
     "@dataimago/ui": "0.1.0-alpha.58"
   },
   "artifacts": [
@@ -16,27 +16,17 @@
     "dataimago.min.css.map",
     "documentation.css",
     "documentation.css.map",
-    "documentation.min.css",
-    "documentation.min.css.map",
-    "icons",
     "js",
     "landing.css",
     "landing.css.map",
-    "landing.min.css",
-    "landing.min.css.map",
     "manifest.json",
-    "shared-components.scss",
     "shared-enhanced-toc.css",
     "shared-enhanced-toc.css.map",
-    "shared-enhanced-toc.min.css",
-    "shared-enhanced-toc.min.css.map",
     "tailwind-preset.js",
     "tokens.css",
-    "tokens.min.css",
     "tokens.scss",
     "website-theme.css",
     "website-theme.css.map",
-    "website-theme.min.css",
-    "website-theme.min.css.map"
+    "website-theme.min.css"
   ]
 }

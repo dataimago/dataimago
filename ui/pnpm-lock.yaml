@@ -9,25 +9,25 @@ importers:
   .:
     dependencies:
       '@dataimago/brand':
-        specifier: 0.1.0-alpha.10
-        version: 0.1.0-alpha.10
+        specifier: 0.1.0-alpha.13
+        version: 0.1.0-alpha.13
       '@dataimago/css':
-        specifier: 0.1.0-alpha.58
-        version: 0.1.0-alpha.58
+        specifier: 0.1.0-alpha.59
+        version: 0.1.0-alpha.59
       '@dataimago/tokens':
         specifier: 0.1.0-alpha.58
         version: 0.1.0-alpha.58
       '@dataimago/ui':
         specifier: 0.1.0-alpha.58
-        version: 0.1.0-alpha.58(@dataimago/brand@0.1.0-alpha.10)(@dataimago/css@0.1.0-alpha.58)(@dataimago/tokens@0.1.0-alpha.58)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        version: 0.1.0-alpha.58(@dataimago/brand@0.1.0-alpha.13)(@dataimago/css@0.1.0-alpha.59)(@dataimago/tokens@0.1.0-alpha.58)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
 
 packages:
 
-  '@dataimago/brand@0.1.0-alpha.10':
-    resolution: {integrity: sha512-ZOZDllOgg+CZneI4yQPXtlJ2q9kWfMo2bE0tptz178jxqj2a24ABAQDvEptQvEpTJrJFmP+xYVJRWdBEDpy//g==}
+  '@dataimago/brand@0.1.0-alpha.13':
+    resolution: {integrity: sha512-uwg5qPeg/gfWBfJcZW+Bp88S0s/d7V/wbT/7MYy5uk4AgATodfMHjEzskB1qtSQBy3azg488znVbHRlOGFvANQ==}
 
-  '@dataimago/css@0.1.0-alpha.58':
-    resolution: {integrity: sha512-r9OjSEnMJXaL/y3pikYw3MXecmgfpPP6wm+eB/7qQpi5ZInwjyriX0J8O1LZAoTsqJBp4svyQ9Rrb/+gy1CRKg==}
+  '@dataimago/css@0.1.0-alpha.59':
+    resolution: {integrity: sha512-8f68qlqy4bf7BfT26JVOhQmcYzYNHkRgM4ovhT/pbd7KVNZGlmR+NHveztPRljg+2IuzygtXUa7W63B0iRCEcQ==}
     hasBin: true
     peerDependencies:
       tailwindcss: '>=3.0.0'
@@ -61,18 +61,18 @@ packages:
 
 snapshots:
 
-  '@dataimago/brand@0.1.0-alpha.10': {}
+  '@dataimago/brand@0.1.0-alpha.13': {}
 
-  '@dataimago/css@0.1.0-alpha.58':
+  '@dataimago/css@0.1.0-alpha.59':
     dependencies:
       '@dataimago/tokens': 0.1.0-alpha.58
 
   '@dataimago/tokens@0.1.0-alpha.58': {}
 
-  '@dataimago/ui@0.1.0-alpha.58(@dataimago/brand@0.1.0-alpha.10)(@dataimago/css@0.1.0-alpha.58)(@dataimago/tokens@0.1.0-alpha.58)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@dataimago/ui@0.1.0-alpha.58(@dataimago/brand@0.1.0-alpha.13)(@dataimago/css@0.1.0-alpha.59)(@dataimago/tokens@0.1.0-alpha.58)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
-      '@dataimago/brand': 0.1.0-alpha.10
-      '@dataimago/css': 0.1.0-alpha.58
+      '@dataimago/brand': 0.1.0-alpha.13
+      '@dataimago/css': 0.1.0-alpha.59
       '@dataimago/tokens': 0.1.0-alpha.58
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
