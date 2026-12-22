@@ -1,11 +1,11 @@
 {
   "name": "@dataimago/design-system",
-  "builtAt": "2026-12-17T17:57:37.146Z",
+  "builtAt": "2026-12-22T13:17:29.626Z",
   "builtBy": "ui/build.js (package-channel)",
   "sources": {
-    "@dataimago/tokens": "0.1.0-alpha.58",
-    "@dataimago/css": "0.1.0-alpha.59",
-    "@dataimago/ui": "0.1.0-alpha.58"
+    "@dataimago/tokens": "0.1.0-alpha.60",
+    "@dataimago/css": "0.1.0-alpha.60",
+    "@dataimago/ui": "0.1.0-alpha.61"
   },
   "artifacts": [
     "dataimago-dark.scss",

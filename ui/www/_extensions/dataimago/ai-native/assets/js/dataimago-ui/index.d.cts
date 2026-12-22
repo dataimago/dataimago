@@ -245,6 +245,8 @@ interface NavbarLogoProps extends React.HTMLAttributes<HTMLSpanElement> {
  *   - `dream` (promoted dream marks, `tools/dream-foundry/drop.mjs promote`):
  *     a self-contained CSS hover gesture like liftwash; the poster is the mark's
  *     own static form (`dream_<slug>` / `DREAM`). Ink is `currentColor`.
+ *   - `static` (sessions): the navbar crop with no motion; drawn the same in every motion
+ *     state, so the poster is not used.
  *
  * Motion-dignity: the embedded CSS animation is <= 300ms and gated on
  * `@media (prefers-reduced-motion: no-preference)`. When the user prefers
