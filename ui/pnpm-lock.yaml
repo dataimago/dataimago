@@ -12,22 +12,22 @@ importers:
         specifier: 0.1.0-alpha.16
         version: 0.1.0-alpha.16
       '@dataimago/css':
-        specifier: 0.1.0-alpha.60
-        version: 0.1.0-alpha.60
+        specifier: 0.1.0-alpha.62
+        version: 0.1.0-alpha.62
       '@dataimago/tokens':
         specifier: 0.1.0-alpha.60
         version: 0.1.0-alpha.60
       '@dataimago/ui':
         specifier: 0.1.0-alpha.61
-        version: 0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.16)(@dataimago/css@0.1.0-alpha.60)(@dataimago/tokens@0.1.0-alpha.60)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        version: 0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.16)(@dataimago/css@0.1.0-alpha.62)(@dataimago/tokens@0.1.0-alpha.60)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
 
 packages:
 
   '@dataimago/brand@0.1.0-alpha.16':
     resolution: {integrity: sha512-o52tTOA1mmeRrM3A6vWCembK+SUSMkPsaf8Ut9ZbYvSxSTPI/LC5mQ3cq8Zbw0TdVHUqxtFBk5IkZXzTch9bEQ==}
 
-  '@dataimago/css@0.1.0-alpha.60':
-    resolution: {integrity: sha512-bUgxbu1cnybirKYCOXjrPw43fKg3hZUoW/g8wNRs1abQqKKcn0poTkgW1VYZ3ZsfwJ9jcFQSWWOqgokFARrPOA==}
+  '@dataimago/css@0.1.0-alpha.62':
+    resolution: {integrity: sha512-6uzX7B1yggK2BpPHZvKoU3uOdA4CrEQoLoGJtyQqHNAPPYlks2oDSy0/YTzWU2b/CXDKmrn0laah2RNJlFe+Tw==}
     hasBin: true
     peerDependencies:
       tailwindcss: '>=3.0.0'
@@ -63,16 +63,16 @@ snapshots:
 
   '@dataimago/brand@0.1.0-alpha.16': {}
 
-  '@dataimago/css@0.1.0-alpha.60':
+  '@dataimago/css@0.1.0-alpha.62':
     dependencies:
       '@dataimago/tokens': 0.1.0-alpha.60
 
   '@dataimago/tokens@0.1.0-alpha.60': {}
 
-  '@dataimago/ui@0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.16)(@dataimago/css@0.1.0-alpha.60)(@dataimago/tokens@0.1.0-alpha.60)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@dataimago/ui@0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.16)(@dataimago/css@0.1.0-alpha.62)(@dataimago/tokens@0.1.0-alpha.60)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
       '@dataimago/brand': 0.1.0-alpha.16
-      '@dataimago/css': 0.1.0-alpha.60
+      '@dataimago/css': 0.1.0-alpha.62
       '@dataimago/tokens': 0.1.0-alpha.60
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
