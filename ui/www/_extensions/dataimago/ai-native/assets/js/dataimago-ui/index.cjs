@@ -477,7 +477,7 @@ function NavbarLogo({ name, width, style, ...rest }) {
     console.warn(`[@dataimago/ui] <NavbarLogo>: unknown navbar mark "${name}".`);
     return null;
   }
-  if (reduced) {
+  if (reduced && entry.kind !== "static") {
     return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
       Logo,
       {
