@@ -183,12 +183,19 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          # Exact diff text, whitespace kept; only `index <blob>..<blob>` lines and the whole @@ hunk
-          # header go (its line numbers and git's function-context text both move when the base
-          # changes elsewhere in a file). An empty diff has no id.
-          DIFF=$(git diff --no-ext-diff --no-textconv "${BASE_SHA}...${HEAD_SHA}")
+          # Exact diff text, whitespace kept; only a text file's `index <blob>..<blob>` line and the
+          # whole @@ hunk header go (its line numbers and git's function-context text both move when
+          # the base changes elsewhere in a file). A binary file's `index` line stays, with full blob
+          # ids: "Binary files … differ" names no content, so that line is the file's only identity,
+          # and dropping it would let a replaced binary match the reviewed fingerprint. The `index`
+          # line is held until the next line shows whether the file is binary, as in changes()
+          # below. An empty diff has no id.
+          DIFF=$(git diff --no-ext-diff --no-textconv --full-index "${BASE_SHA}...${HEAD_SHA}")
           PID=''
-          [ -n "$DIFF" ] && PID=$(printf '%s\n' "$DIFF" | grep -v '^index ' | sed -E 's/^@@ .*/@@/' | sha1sum | cut -d' ' -f1)
+          [ -n "$DIFF" ] && PID=$(printf '%s\n' "$DIFF" | awk '
+            held != "" { if ($0 ~ /^Binary files /) print held; held = "" }
+            /^index / { held = $0; next }
+            { print }' | sed -E 's/^@@ .*/@@/' | sha1sum | cut -d' ' -f1)
           case "$PID" in *[!0-9a-f]*|'') PID='';; esac
           [ "${#PID}" -eq 40 ] || PID=''
           echo "patch_id=${PID}" >> "$GITHUB_OUTPUT"

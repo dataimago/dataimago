@@ -2,6 +2,8 @@
 // Runs pieces of the review workflows, taken from the files as they stand:
 //   - the line that writes pr.diff: a PR's own .gitattributes must not hide its changes (`* -diff` makes
 //     git print "Binary files differ" and no patch);
+//   - the fingerprint that decides whether a PR changed since its last review: the same trick must not
+//     make a later change look like none;
 //   - the command that starts the model: the key is inherited, never on a command line, and nothing else
 //     of the runner's environment goes along;
 //   - log_safe: text the model can influence cannot give the runner a workflow command;
@@ -12,6 +14,7 @@ import {chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, wri
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 
+const {PATH} = process.env;
 let bad = 0;
 const t = (name, ok) => { console.log(ok ? 'ok  ' : 'FAIL', name); if (!ok) bad++; };
 
@@ -25,6 +28,7 @@ const commit = files => {
 git('init', '-q');
 const BASE_SHA = commit({'a.ts': 'before\n', 'p.png': Buffer.from([0, 1, 2])});
 const HEAD_SHA = commit({'a.ts': 'the hidden change\n', 'p.png': Buffer.from([0, 3, 4]), '.gitattributes': '* -diff\n'});
+const LATER_SHA = commit({'a.ts': 'a second hidden change\n'});
 const run = line => spawnSync('bash', ['-c', `set -euo pipefail\n${line}\nexit 1\nfi\ncat "$DIFF_FILE"`],
   {cwd: dir, encoding: 'utf8', env: {...process.env, BASE_SHA, HEAD_SHA, DIFF_FILE: join(dir, '.git', 'pr.diff')}}).stdout;
 
@@ -46,9 +50,19 @@ for (const wf of flows) {
   const stub = join(dir, '.git', 'agent');
   writeFileSync(stub, '#!/bin/bash\n/usr/bin/env\nprintf "arg=%s\\n" "$@"\n'); chmodSync(stub, 0o755);
   const seen = spawnSync('bash', ['-c', body.replace('/opt/cursor-agent/cursor-agent', stub).replaceAll('/opt/review-ws', dir), 'the prompt', 'the-model'],
-    {encoding: 'utf8', env: {PATH: process.env.PATH, HOME: '/runner', GITHUB_ENV: '/x', SUDO_USER: 'runner', CURSOR_API_KEY: 'k3y', CURSOR_CONFIG_DIR: '/cfg', HTTPS_PROXY: 'p1', HTTP_PROXY: 'p2'}}).stdout.split('\n');
+    {encoding: 'utf8', env: {PATH, HOME: '/runner', GITHUB_ENV: '/x', SUDO_USER: 'runner', ACTIONS_RUNTIME_TOKEN: 'x', UNRELATED: 'x', CURSOR_API_KEY: 'k3y', CURSOR_CONFIG_DIR: '/cfg', HTTPS_PROXY: 'p1', HTTP_PROXY: 'p2'}}).stdout.split('\n');
   t(`${wf} hands the model the key, its settings and its arguments`, ['CURSOR_API_KEY=k3y', 'CURSOR_CONFIG_DIR=/cfg', 'HTTPS_PROXY=p1', 'HTTP_PROXY=p2', 'NODE_USE_ENV_PROXY=1', 'HOME=/home/cursor-review', 'arg=the prompt', ...(body.includes('--model "$1"') ? ['arg=the-model'] : [])].every(l => seen.includes(l)));
-  t(`${wf} hands it nothing else of the runner's`, !seen.some(l => /^(GITHUB_|SUDO_|RUNNER_)/.test(l)));
+  t(`${wf} hands it nothing else of the runner's`, seen.filter(l => /^\w+=/.test(l) && !l.startsWith('arg=')).map(l => l.split('=')[0])
+    .every(n => ['CURSOR_API_KEY', 'CURSOR_CONFIG_DIR', 'HTTPS_PROXY', 'HTTP_PROXY', 'NODE_USE_ENV_PROXY', 'HOME', 'USER', 'PATH', 'PWD', 'OLDPWD', 'SHLVL', '_', '__CF_USER_TEXT_ENCODING'].includes(n)));
+
+  const all = text.split('\n'), id = all.findIndex(l => l.trim() === 'id: id');
+  if (id >= 0) {
+    const from = all.findIndex((l, i) => i > id && l.trim() === 'run: |'), to = all.findIndex((l, i) => i > from && l.trim() !== '' && l.search(/\S/) < 10);
+    const code = all.slice(from + 1, to).map(l => l.slice(10)).join('\n'), out = join(dir, '.git', 'id');
+    const finger = head => { writeFileSync(out, ''); spawnSync('bash', ['-c', code], {cwd: dir, env: {...process.env, BASE_SHA, HEAD_SHA: head, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: '/dev/null'}}); return readFileSync(out, 'utf8').trim(); };
+    const [a, b] = [HEAD_SHA, LATER_SHA].map(finger);
+    t(`${wf} sees a later change under the same .gitattributes as a new diff`, /^patch_id=[0-9a-f]{40}$/.test(a) && /^patch_id=[0-9a-f]{40}$/.test(b) && a !== b);
+  }
 
   const safe = text.match(/^ +(log_safe\(\) \{.*\})$/m)?.[1] ?? '';
   const printed = spawnSync('bash', ['-c', `${safe}\nlog_safe`], {input: '    ::add-mask::a\n:::error::b\n# x ##[add-mask]c\n###[error]d\nplain\n', encoding: 'utf8'}).stdout;
