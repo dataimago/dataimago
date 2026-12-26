@@ -183,12 +183,19 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          # Exact diff text, whitespace kept; only `index <blob>..<blob>` lines and the whole @@ hunk
-          # header go (its line numbers and git's function-context text both move when the base
-          # changes elsewhere in a file). An empty diff has no id.
-          DIFF=$(git diff --no-ext-diff --no-textconv "${BASE_SHA}...${HEAD_SHA}")
+          # Exact diff text, whitespace kept; only a text file's `index <blob>..<blob>` line and the
+          # whole @@ hunk header go (its line numbers and git's function-context text both move when
+          # the base changes elsewhere in a file). A binary file's `index` line stays, with full blob
+          # ids: "Binary files … differ" names no content, so that line is the file's only identity,
+          # and dropping it would let a replaced binary match the reviewed fingerprint. The `index`
+          # line is held until the next line shows whether the file is binary, as in changes()
+          # below. An empty diff has no id.
+          DIFF=$(git diff --no-ext-diff --no-textconv --full-index "${BASE_SHA}...${HEAD_SHA}")
           PID=''
-          [ -n "$DIFF" ] && PID=$(printf '%s\n' "$DIFF" | grep -v '^index ' | sed -E 's/^@@ .*/@@/' | sha1sum | cut -d' ' -f1)
+          [ -n "$DIFF" ] && PID=$(printf '%s\n' "$DIFF" | awk '
+            held != "" { if ($0 ~ /^Binary files /) print held; held = "" }
+            /^index / { held = $0; next }
+            { print }' | sed -E 's/^@@ .*/@@/' | sha1sum | cut -d' ' -f1)
           case "$PID" in *[!0-9a-f]*|'') PID='';; esac
           [ "${#PID}" -eq 40 ] || PID=''
           echo "patch_id=${PID}" >> "$GITHUB_OUTPUT"
@@ -397,7 +404,9 @@ jobs:
           # symlink) and is copied into the agent's tree by root, below.
           DIFF_FILE="$RUNNER_TEMP/pr.diff"
           rm -rf "$DIFF_FILE" "$DIFF_FILE.trunc" composer-review.md proxy.log review-events.jsonl review-stderr.log
-          if ! git diff "${BASE_SHA}...${HEAD_SHA}" > "$DIFF_FILE"; then
+          # Attributes come from an empty tree, not from the PR: its own .gitattributes (`* -diff`) would
+          # otherwise turn a changed file into "Binary files differ" and hide the change from the model.
+          if ! git --attr-source="$(git hash-object -t tree /dev/null)" diff --no-ext-diff --no-textconv "${BASE_SHA}...${HEAD_SHA}" > "$DIFF_FILE"; then
             echo "::error::git diff ${BASE_SHA}...${HEAD_SHA} failed — refusing to review without the diff" >&2
             exit 1
           fi
@@ -809,13 +818,19 @@ jobs:
           if printf 'unrelated text' | lkhit; then lkfail=1; fi
           rm -f "$RUNNER_TEMP/lk.pat" "$RUNNER_TEMP/lk.in" "$RUNNER_TEMP/flat"
           if [ "$lkfail" -ne 0 ]; then echo "::error::the leak-scan self-test failed" >&2; exit 1; fi
+          # log_safe: for any text the model can influence, before it is printed. The runner obeys
+          # `::command::` after leading spaces and the older `##[command]` anywhere in a line, so
+          # indenting is not enough; both are broken up.
+          log_safe() { sed -e 's/::/: :/g' -e 's/##\[/## [/g'; }
           # ---- Run the reviewer. --trust only skips the interactive trust prompt.
-          # The key reaches the CLI as the review user's environment only.
+          # The key reaches the CLI as the review user's environment only: it is inherited, never
+          # written on a command line (`env -i KEY=value` would show it in /proc/<pid>/cmdline).
+          # Everything else sudo passes is unset first.
           export HTTPS_PROXY=http://127.0.0.1:3128 HTTP_PROXY=http://127.0.0.1:3128 NODE_USE_ENV_PROXY=1 CURSOR_CONFIG_DIR="$CFG"
           # shellcheck disable=SC2024,SC2016 # the redirects are meant to be the runner's own; the bash -c body expands in the review user's shell
           timeout --kill-after=60s 40m \
           sudo -H --preserve-env=CURSOR_API_KEY,HTTPS_PROXY,HTTP_PROXY,NODE_USE_ENV_PROXY,CURSOR_CONFIG_DIR -u cursor-review \
-              bash -c 'cd /opt/review-ws && exec env -i HOME=/home/cursor-review USER=cursor-review PATH=/usr/local/bin:/usr/bin:/bin CURSOR_CONFIG_DIR="$CURSOR_CONFIG_DIR" HTTPS_PROXY="$HTTPS_PROXY" HTTP_PROXY="$HTTP_PROXY" NODE_USE_ENV_PROXY=1 CURSOR_API_KEY="$CURSOR_API_KEY" /opt/cursor-agent/cursor-agent --print "$0" --trust --workspace /opt/review-ws --model "$1" --output-format stream-json' "$PROMPT" "$REVIEW_MODEL" \
+              bash -c 'cd /opt/review-ws && for v in $(compgen -e); do case "$v" in CURSOR_API_KEY|CURSOR_CONFIG_DIR|HTTPS_PROXY|HTTP_PROXY) ;; *) unset "$v" ;; esac; done && export HOME=/home/cursor-review USER=cursor-review PATH=/usr/local/bin:/usr/bin:/bin NODE_USE_ENV_PROXY=1 && exec /opt/cursor-agent/cursor-agent --print "$0" --trust --workspace /opt/review-ws --model "$1" --output-format stream-json' "$PROMPT" "$REVIEW_MODEL" \
               > review-events.jsonl 2> review-stderr.log || {
                 RC=$?; STATUS=failed
                 if [ "$RC" -eq 124 ] || [ "$RC" -eq 137 ]; then echo "::error::the review did not finish within 40 minutes" >&2; fi
@@ -871,13 +886,13 @@ jobs:
             echo "::error::agent output contained CURSOR_API_KEY, or could not be scanned for it; everything was discarded and nothing was published. If it was not a scan error, rotate the key." >&2
             exit 1
           fi
-          [ "${STATUS:-}" = failed ] && { echo "::error::cursor-agent failed" >&2; tail -n 20 review-stderr.log | tr -d '\r' | sed 's/^/    /' >&2 || true; }
+          [ "${STATUS:-}" = failed ] && { echo "::error::cursor-agent failed" >&2; tail -n 20 review-stderr.log | tr -d '\r' | log_safe | sed 's/^/    /' >&2 || true; }
           # ---- Evidence: proxy decisions and tool calls, always shown.
           {
             echo "### Network (proxy log)"; sort proxy.log | uniq -c | sed 's/^/    /'
             echo "### Tool calls (started)"; jq -r 'select(.type=="tool_call" and .subtype=="started") | .tool_call | to_entries[0] | "\(.key) \(.value.args // {} | tostring | .[0:110])"' review-events.jsonl 2>/dev/null | sed 's/^/    /'
             echo "### Tool call outcomes"; jq -r 'select(.type=="tool_call" and .subtype=="completed") | .tool_call | to_entries[0] | "\(.key) -> \(.value.result // {} | keys[0] // "none")"' review-events.jsonl 2>/dev/null | sort | uniq -c | sed 's/^/    /'
-          } | tee -a "$GITHUB_STEP_SUMMARY" || true
+          } | log_safe | tee -a "$GITHUB_STEP_SUMMARY" || true
           if [ "${STATUS:-}" = failed ]; then : > composer-review.md; exit 1; fi
           # Fail-closed audit: any tool call that is not a known read-only kind
           # and did not come back as a known denial means the permission layer failed. Observed with the

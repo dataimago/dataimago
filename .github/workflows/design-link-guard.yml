@@ -31,6 +31,8 @@ jobs:
 
       - name: Check ui/package.json for forbidden overrides
         run: node tools/check-no-link-overrides.mjs
+      - name: Review step self-test (hidden changes, the key, log commands)
+        run: node tools/ci/review-step-selftest.mjs
 
   built-assets:
     name: "Committed design assets match ui/package.json"

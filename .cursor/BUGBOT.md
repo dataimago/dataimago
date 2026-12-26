@@ -22,7 +22,8 @@ findings.
 ## Alignment concern format
 
 When a changed line conflicts with an explicit Tapestry or sensor contract,
-title the finding `Alignment concern: <dimension_slug>` and include:
+title the finding `### [P0|P1|P2|P3] Alignment concern: <dimension_slug>`
+(always with its severity) and include:
 
 - `Dimension:` one of `foundation_traceability`,
   `emancipatory_usefulness`, `ai_in_culture_fit`,
