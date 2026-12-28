@@ -1,9 +1,9 @@
 {
   "name": "@dataimago/design-system",
-  "builtAt": "2026-12-27T00:26:21.313Z",
+  "builtAt": "2026-12-28T01:06:17.289Z",
   "builtBy": "ui/build.js (package-channel)",
   "sources": {
-    "@dataimago/tokens": "0.1.0-alpha.65",
+    "@dataimago/tokens": "0.1.0-alpha.66",
     "@dataimago/css": "0.1.0-alpha.65",
     "@dataimago/ui": "0.1.0-alpha.61"
   },

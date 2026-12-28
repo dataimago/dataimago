@@ -9,22 +9,22 @@ importers:
   .:
     dependencies:
       '@dataimago/brand':
-        specifier: 0.1.0-alpha.18
-        version: 0.1.0-alpha.18
+        specifier: 0.1.0-alpha.19
+        version: 0.1.0-alpha.19
       '@dataimago/css':
         specifier: 0.1.0-alpha.65
         version: 0.1.0-alpha.65
       '@dataimago/tokens':
-        specifier: 0.1.0-alpha.65
-        version: 0.1.0-alpha.65
+        specifier: 0.1.0-alpha.66
+        version: 0.1.0-alpha.66
       '@dataimago/ui':
         specifier: 0.1.0-alpha.61
-        version: 0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.18)(@dataimago/css@0.1.0-alpha.65)(@dataimago/tokens@0.1.0-alpha.65)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        version: 0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.19)(@dataimago/css@0.1.0-alpha.65)(@dataimago/tokens@0.1.0-alpha.66)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
 
 packages:
 
-  '@dataimago/brand@0.1.0-alpha.18':
-    resolution: {integrity: sha512-pZFPZQlQSvWhqap/jcVlJ5GesqwyTKZejlquYjT1ZsnmIpqPYhfqByXw4IJ7V6FQtzYf65F4XRwCOaUz9P6OCA==}
+  '@dataimago/brand@0.1.0-alpha.19':
+    resolution: {integrity: sha512-AXOFVVV5uTeSaZyR9EmMlVDuNl65d3bnmvgKcXvSoxWTajwzlIzoSrm9hbfsFTPpviujq3S2Dl5SdLXu7QhOzA==}
 
   '@dataimago/css@0.1.0-alpha.65':
     resolution: {integrity: sha512-pIkqC20MPzIlFB+Ie4UkQ1zv+T1dWfIbhipjGrc04ZWJxiEXuHdnYTa3feQcslCOLSYBPfgzEBnSpFwI2Calmw==}
@@ -37,6 +37,9 @@ packages:
 
   '@dataimago/tokens@0.1.0-alpha.65':
     resolution: {integrity: sha512-z0dNA8jxjozSheYzSyc9Ohsqr9dgUEkr4cNkdH1u1O4iifGsSK8mPMOjuN7oKAP4+E1PjN8JucvdNrPzRlBxaQ==}
+
+  '@dataimago/tokens@0.1.0-alpha.66':
+    resolution: {integrity: sha512-xqDsu0ttJvR6kq7F4SPtEcJ90gI42djwnEw1heqO0EUd4ncc9Q/DrbkA8k4mErPYmSYc0kp5zaJx3lEjNYdOcw==}
 
   '@dataimago/ui@0.1.0-alpha.61':
     resolution: {integrity: sha512-4fmD8Cm31WWgj7bDYLUbY6yGwt/kvcIhEp2YyecHgSidt4JSo/9BZxk2reonidfmjSj7Ljr5RQ2Jr5sj3Fs1Hw==}
@@ -61,7 +64,7 @@ packages:
 
 snapshots:
 
-  '@dataimago/brand@0.1.0-alpha.18': {}
+  '@dataimago/brand@0.1.0-alpha.19': {}
 
   '@dataimago/css@0.1.0-alpha.65':
     dependencies:
@@ -69,11 +72,13 @@ snapshots:
 
   '@dataimago/tokens@0.1.0-alpha.65': {}
 
-  '@dataimago/ui@0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.18)(@dataimago/css@0.1.0-alpha.65)(@dataimago/tokens@0.1.0-alpha.65)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@dataimago/tokens@0.1.0-alpha.66': {}
+
+  '@dataimago/ui@0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.19)(@dataimago/css@0.1.0-alpha.65)(@dataimago/tokens@0.1.0-alpha.66)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
-      '@dataimago/brand': 0.1.0-alpha.18
+      '@dataimago/brand': 0.1.0-alpha.19
       '@dataimago/css': 0.1.0-alpha.65
-      '@dataimago/tokens': 0.1.0-alpha.65
+      '@dataimago/tokens': 0.1.0-alpha.66
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
 
