@@ -20,7 +20,7 @@
     "ethical-ai"
   ],
   "dependencies": {
-    "@dataimago/brand": "0.1.0-alpha.19",
+    "@dataimago/brand": "0.1.0-alpha.20",
     "@dataimago/css": "0.1.0-alpha.65",
     "@dataimago/tokens": "0.1.0-alpha.66",
     "@dataimago/ui": "0.1.0-alpha.61"

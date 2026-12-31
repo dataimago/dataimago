@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@dataimago/brand':
-        specifier: 0.1.0-alpha.19
-        version: 0.1.0-alpha.19
+        specifier: 0.1.0-alpha.20
+        version: 0.1.0-alpha.20
       '@dataimago/css':
         specifier: 0.1.0-alpha.65
         version: 0.1.0-alpha.65
@@ -19,12 +19,12 @@ importers:
         version: 0.1.0-alpha.66
       '@dataimago/ui':
         specifier: 0.1.0-alpha.61
-        version: 0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.19)(@dataimago/css@0.1.0-alpha.65)(@dataimago/tokens@0.1.0-alpha.66)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        version: 0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.20)(@dataimago/css@0.1.0-alpha.65)(@dataimago/tokens@0.1.0-alpha.66)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
 
 packages:
 
-  '@dataimago/brand@0.1.0-alpha.19':
-    resolution: {integrity: sha512-AXOFVVV5uTeSaZyR9EmMlVDuNl65d3bnmvgKcXvSoxWTajwzlIzoSrm9hbfsFTPpviujq3S2Dl5SdLXu7QhOzA==}
+  '@dataimago/brand@0.1.0-alpha.20':
+    resolution: {integrity: sha512-I7MMJC1utZldDXlxZ1epMfLbQY+iK66hRsQt1H8B2HdPt//1rCF04g4+XUymiks9TKbywXVeJdWaH2GLDt+thw==}
 
   '@dataimago/css@0.1.0-alpha.65':
     resolution: {integrity: sha512-pIkqC20MPzIlFB+Ie4UkQ1zv+T1dWfIbhipjGrc04ZWJxiEXuHdnYTa3feQcslCOLSYBPfgzEBnSpFwI2Calmw==}
@@ -64,7 +64,7 @@ packages:
 
 snapshots:
 
-  '@dataimago/brand@0.1.0-alpha.19': {}
+  '@dataimago/brand@0.1.0-alpha.20': {}
 
   '@dataimago/css@0.1.0-alpha.65':
     dependencies:
@@ -74,9 +74,9 @@ snapshots:
 
   '@dataimago/tokens@0.1.0-alpha.66': {}
 
-  '@dataimago/ui@0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.19)(@dataimago/css@0.1.0-alpha.65)(@dataimago/tokens@0.1.0-alpha.66)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@dataimago/ui@0.1.0-alpha.61(@dataimago/brand@0.1.0-alpha.20)(@dataimago/css@0.1.0-alpha.65)(@dataimago/tokens@0.1.0-alpha.66)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
-      '@dataimago/brand': 0.1.0-alpha.19
+      '@dataimago/brand': 0.1.0-alpha.20
       '@dataimago/css': 0.1.0-alpha.65
       '@dataimago/tokens': 0.1.0-alpha.66
       react: 19.2.5
